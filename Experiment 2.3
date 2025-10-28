@@ -1,0 +1,73 @@
+Part a: Sorting Employee Objects Using Lambda Expressions
+---------------------------------------------------------
+
+CODE:
+
+import java.util.*;
+class Employee {
+String name;
+int age;
+double sal;
+Employee(String n, int a, double s) {
+name = n;
+age = a;
+sal = s;
+}
+public String toString() {
+return name + " " + age + " " + sal;
+}
+}
+public class Main {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+List<Employee> list = new ArrayList<>();
+System.out.print("Enter number of employees: ");
+int n = sc.nextInt();
+sc.nextLine();
+for(int i = 0; i < n; i++) {
+System.out.print("Enter name: ");
+String name = sc.nextLine();
+System.out.print("Enter age: ");
+int age = sc.nextInt();
+sc.nextLine();
+System.out.print("Enter salary: ");
+double sal = sc.nextDouble();
+sc.nextLine();
+list.add(new Employee(name, age, sal));
+}
+// Sort by name
+list.sort((e1, e2) -> e1.name.compareToIgnoreCase(e2.name));
+System.out.println("Sorted by Name:");
+for(Employee e : list) System.out.println(e);
+// Sort by age
+list.sort((e1, e2) -> e1.age - e2.age);
+System.out.println("\nSorted by Age:");
+for(Employee e : list) System.out.println(e);
+// Sort by salary (descending)
+list.sort((e1, e2) -> Double.compare(e2.sal, e1.sal));
+System.out.println("\nSorted by Salary (descending):");
+for(Employee e : list) System.out.println(e);
+sc.close();
+}
+}
+
+OUTPUT:
+
+Enter number of employees: 2
+Enter name: Vikram
+Enter age: 26
+Enter salary: 120000
+Enter name: Priyanshu
+Enter age: 27
+Enter salary: 150000
+Sorted by Name:
+Priyanshu 27 150000.0
+Vikram 26 120000.0
+
+Sorted by Age:
+Vikram 26 120000.0
+Priyanshu 27 150000.0
+
+Sorted by Salary (descending):
+Priyanshu 27 150000.0
+Vikram 26 120000.0
